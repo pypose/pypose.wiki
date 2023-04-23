@@ -7,6 +7,8 @@
    
    Specify their pages and equation numbers. Make it as straightforward as possible.
 
+   An example from the [IMU module](https://pypose.org/docs/main/generated/pypose.module.IMUPreintegrator/#pypose.module.IMUPreintegrator) is to add a proper note (see source codes for how to use docstring):
+
    [<img width="713" alt="image" src="https://user-images.githubusercontent.com/8695500/233859146-8340d96d-f2c5-44f8-91f4-24c9935320ac.png">](https://pypose.org/docs/main/generated/pypose.module.IMUPreintegrator/#pypose.module.IMUPreintegrator)
 
 7. Class and variable Naming Convention:
