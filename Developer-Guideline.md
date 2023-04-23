@@ -125,6 +125,33 @@
 
 16. Don’t add unnecessary comments if function and variable names are self-explained.
 
+    The following two segments have the same functions:
+
+    A **bad** way:
+    ```python
+    batch_shape = m. shape [: -2]
+    # find null space of M
+    eigenvalues, eigenvectors = torch. linalg.eig(torch. matmul (m. mT, m))
+    # take the real part
+    eigenvalues = eigenvalues.real
+    eigenvectors = eigenvectors.real
+    #sort by eigenvalues (ascending)
+    eig_indices = eigenvalues.argsort()
+    # take the first 4 eigenvectors, shape(batch_size, 12, 4)
+    kernel_bases = torch.gather(eigenvectors, -1, 
+                                eig_indices[..., :top].unsqueeze(-2).tile((1,) * len(batch_shape) + (12, 1)))
+    return kernel_ bases
+    ```
+    A **good** way:
+    ```python
+    batch = M.shape [:-2]
+    eigenvalues, eigenvectors = torch.linalg.eig(M.mT @ M)
+    eigenvalues, eigenvectors = eigenvalues.real, eigenvectors.real
+    index = eigenvalues.argsort(descending=False)[..., :top]       # (batch, 4)
+    index = index.unsqueeze(-2). tile((1,) * len(batch) + (12, 1)) # (batch, 12, 4)
+    return torch.gather(eigenvectors, dim=-1, index=index)         # (batch, 12, 4)
+    ```
+
 17. If you are not familiar with git command lines, you can use VSCode GUI to manage git staging area.
 
     In the VSCode version control panel, clicking the plus sign will stage a file change.
