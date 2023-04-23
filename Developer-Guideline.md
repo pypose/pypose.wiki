@@ -159,9 +159,9 @@
     batch = M.shape[:-2]
     eigenvalues, eigenvectors = torch.linalg.eig(M.mT @ M)
     eigenvalues, eigenvectors = eigenvalues.real, eigenvectors.real
-    index = eigenvalues.argsort(descending=False)[..., :top]      # (batch, 4)
-    index = index.unsqueeze(-2).tile((1,) * len(batch) + (12, 1)) # (batch, 12, 4)
-    return torch.gather(eigenvectors, dim=-1, index=index)        # (batch, 12, 4)
+    index = eigenvalues.argsort(descending=False)[..., :top]      # (..., 4)
+    index = index.unsqueeze(-2).tile((1,) * len(batch) + (12, 1)) # (..., 12, 4)
+    return torch.gather(eigenvectors, dim=-1, index=index)        # (..., 12, 4)
     ```
 
 17. If you are not familiar with git command lines, you can use VSCode GUI to manage git staging area.
