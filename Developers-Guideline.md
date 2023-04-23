@@ -1,5 +1,3 @@
-# Welcome to the PyPose Developers' guideline
-
 1. Indentation: 4 spaces.
 2. Maximum line length, i.e., **90 characters**. 
 3. There are spaces between operators, e.g., `a + b` instead of `a+b`.
