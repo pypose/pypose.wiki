@@ -96,7 +96,12 @@
 
     ```
     [PyPose code example](https://github.com/pypose/pypose/blob/f7fb8fe451c92c087ef2745aeccca6b0103c1e31/examples/module/pgo/pgo.py#L1)
-14. PyPose is a math-heavy package, remember to use operations to avoid confusion.
+
+14. PyPose is a math-heavy package, remember to use proper multiplication operations to avoid confusion.
+
+    **Avoid** using multiple `view` and `reshape` to achieve the target multiplication.
+
+    Here is a list of useful multiplication operations.
 
 | Function                   | Description                                   | Example                                                                                                                        |
 |----------------------------|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
