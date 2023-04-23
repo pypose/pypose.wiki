@@ -3,7 +3,7 @@
 3. There are spaces between operators, e.g., `a + b` instead of `a+b`.
 4. There are two space **lines between classes/functions** and **one space line between class methods**.
 5. Don’t include **commented unused code segments** or lines. 
-6. Documentation: provide links to slides, papers, or reports for your implementation.
+6. In documentation: provide links to slides, papers, or reports for your implementation.
    
    Specify their pages and equation numbers. Make it as straightforward as possible.
     
@@ -66,3 +66,49 @@
     state_new =  torch.stack([x, y, theta], dim=-1)
     ```
     **Note**: we index via negative number, i.e., `dim=-1` instead of `dim=1`.
+
+11. **Important**: some [indexing methods you need to know](https://pytorch.org/cppdocs/notes/tensor_indexing.html#translating-between-python-c-index-types)
+
+12. Use **pyramid** importing style:
+    
+    Good way
+    ```python
+    import os, torch
+    import pypose as pp
+    from torch import nn
+    from pgo_dataset import G2OPGO
+    import matplotlib.pyplot as plt
+    import pypose.optim.solver as ppos
+    import pypose.optim.kernel as ppok
+    import pypose.optim.strategy as post
+    from pypose.optim.scheduler import StopOnPlateau
+    ```
+    Bad way
+    ```python
+    from torch import nn
+    import torch
+    import torch.optim as optim
+    from pypose.optim.scheduler import StopOnPlateau
+    import os
+    import pickle as pkl
+    import argparse
+    import matplotlib.pyplot as plt
+
+    ```
+    [PyPose code example](https://github.com/pypose/pypose/blob/f7fb8fe451c92c087ef2745aeccca6b0103c1e31/examples/module/pgo/pgo.py#L1)
+14. PyPose is a math-heavy package, remember to use operations to avoid confusion.
+
+| Function                   | Description                                   | Example                                                                                                                        |
+|----------------------------|-----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| `torch.bmm`                  | Batched matrix-matrix product               | m1 = torch.randn(3, 2, 4)<br> m2 = torch.randn(3, 4, 3)<br> out = m1.bmm(m2)<br> out.shape<br> Output: torch.Size([3, 2, 3]) |
+| `torch.matmul` (`@`)          | Broadcastable matrix-matrix product           | m1 = torch.randn(5, 4, 2, 4)<br> m2 = torch.randn(4, 4, 3)<br> out = m1 @ m2<br> out.shape<br> Output: torch.Size([5, 4, 2, 3]) |
+| `torch.mul` (`*`)             | Multiply elements at corresponding positions  | m1 = torch.randn(4, 2, 4)<br> m2 = torch.randn(4, 2, 4)<br> out = m1 * m2<br> out.shape<br> Output: torch.Size([4, 2, 4]) |
+| `pypose.bmv`                | Batched matrix-vector product                 | matrix = torch.randn(2, 1, 3, 2)<br> vec = torch.randn(1, 2, 2)<br> out = pp.bmv(matrix, vec)<br> out.shape<br> Output: torch.Size([2, 2, 3]) |
+| `pypose.bvmv`               | Batched vector-matrix-vector product          | v1 = torch.randn(1, 2, 4)<br> mat = torch.randn(2, 2, 4, 5)<br> v2 = torch.randn(2, 1, 5)<br> out = pp.bvmv(v1, mat, v2)<br> out.shape<br> Output: torch.Size([2, 2]) |
+| `pypose.cumops`             | Cumulative user-defined operation             | matrix = torch.randn(2, 2, 2)<br> pp.cumops(matrix, 0, lambda a, b : a @ b)|
+| `pypose.bvv`                | Batched vector-vector product, results in matrices | - |
+| `torch.linalg.multi_dot`    | Efficiently multiplies two or more matrices by reordering the multiplications | - |
+| `torch.linalg.vecdot`       | Batch inner product                           | - |
+| `torch.cross`               | Cross product                                 | - |
+| `torch.inner`               | Inner product                                 | - |
+
