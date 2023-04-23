@@ -112,3 +112,4 @@
 | `torch.cross`               | Cross product                                 | - |
 | `torch.inner`               | Inner product                                 | - |
 
+14. Don’t import `pypose` in pypose modules, only import `pypose` in **tests** and **examples**.
