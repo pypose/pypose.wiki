@@ -113,3 +113,17 @@
 | `torch.inner`               | Inner product                                 | - |
 
 14. Don’t import `pypose` in pypose modules, only import `pypose` in **tests** and **examples**.
+
+15. If a function inside a class definition is not designed to expose to users, then make the function private by adding a `_` as the first character of the function name.
+
+    Alternatively, **don’t add comments via block comment** (`'''`), use line comment (`#`) instead, since block comments will be shown in the documentation.
+
+16. Don’t add unnecessary comments if function and variable names are self-explained.
+
+17. If you are not familiar with git command lines, you can use VSCode GUI to manage git staging area.
+
+    In the VSCode version control panel, clicking the plus sign will stage a file change.
+
+    Afterward, type in the commit message and click the blue commit button.
+
+    We also suggest learning Git and GitHub in [this tutorial](https://www.udacity.com/course/version-control-with-git--ud123).
