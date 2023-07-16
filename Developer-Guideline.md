@@ -1,5 +1,7 @@
 1. Indentation: **4 spaces**.
-2. Maximum line length, i.e., **90 characters**. If you use VS Code, it has a verticle line showing this line limit (configured by `.vscode/settings.json`).
+2. Maximum line length, i.e., **90 characters**. 
+   
+   If you use VS Code, it has a vertical line showing the line limits in its editor (configured by `.vscode/settings.json`).
 3. There are spaces between operators, e.g., `a + b` instead of `a+b`.
 4. There are two space **lines between classes/functions** and **one space line between class methods**.
 5. Don’t include **commented unused code segments** or lines. 
